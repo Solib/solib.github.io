@@ -21,9 +21,11 @@
             background-color: #111111;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             touch-action: none;
+            overscroll-behavior: none;
         }
 
         #canvas {
+            touch-action: none;
             display: block;
             width: 100%;
             height: 100%;
@@ -212,10 +214,13 @@
             getEnvironment() {
                 if (!this.ysdk) return {};
                 const env = this.ysdk.environment || {};
+                // Read i18n.lang explicitly: Yandex marks I18N as used only when
+                // the game actually accesses the language property (requirement 2.14).
+                const i18n = env.i18n || {};
                 return {
                     app: env.app || {},
                     browser: env.browser || { lang: navigator.language || 'ru' },
-                    i18n: env.i18n || { lang: 'ru', tld: 'ru' },
+                    i18n: { lang: i18n.lang || 'ru', tld: i18n.tld || 'ru' },
                     payload: env.payload || '',
                     fullscreen: !!(env.screen && env.screen.fullscreen),
                     referrer: env.referrer || null
@@ -869,7 +874,7 @@
 
     <script src="index.js"></script>
     <script>
-        const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8811960,"index.wasm":37902138},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+        const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14146056,"index.wasm":37902138},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
         const engine = new Engine(GODOT_CONFIG);
 
         (function () {
